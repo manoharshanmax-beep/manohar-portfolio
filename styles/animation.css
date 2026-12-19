@@ -1,0 +1,369 @@
+html:not(.still) {
+  scroll-behavior: smooth;
+}
+
+@keyframes easeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+html:not(.still) main:not(.index) h1 {
+  animation: easeIn .75s .15s backwards;
+}
+
+html:not(.still) dialog[open] {
+  animation: easeIn .32s ease-out;
+}
+
+.mist {
+  opacity: .43;
+}
+
+html:not(.still) .mist {
+  animation: fog 32s ease-in-out infinite alternate;
+}
+
+@keyframes fog {
+  from {
+    transform: translate(-3%,0) scale(1.12);
+  }
+  to {
+    transform: translate(4%,-2%) scale(1.12);
+  }
+}
+
+html:not(.still) .sky {
+  transform: translateX(calc(-.25 * var(--x)));
+}
+
+html:not(.still) .title {
+  transform: translate(calc(-.45 * var(--x)),calc(.24 * var(--rise)));
+}
+
+html:not(.still) .ridge {
+  transform: translate(calc(.36 * var(--x)),calc(.09 * var(--rise)));
+}
+
+html:not(.still) .near {
+  transform: translateX(calc(.7 * var(--x)));
+}
+
+html:not(.still) .figure {
+  transform: translate(var(--x),var(--y));
+}
+
+html:not(.still) .scroll span {
+  animation: drop 2.4s ease-in-out infinite;
+}
+
+@keyframes drop {
+  0%, 100% {
+    transform: translateY(-2px);
+  }
+  55% {
+    transform: translateY(3px);
+  }
+}
+
+.screen img, .external:after, .playdisc, .thumb img, .details span {
+  transition: transform .65s cubic-bezier(.21,.74,.22,1);
+}
+
+@media (hover:hover) {
+  html:not(.still) .project:hover img {
+    transform: scale(1.045);
+  }
+  html:not(.still) a:hover .external:after {
+    transform: translate(3px,-3px);
+  }
+  html:not(.still) .watch:hover .playdisc {
+    transform: scale(1.14);
+  }
+  html:not(.still) .watch:hover .thumb img {
+    transform: scale(1.12);
+  }
+  html:not(.still) .details:hover svg {
+    transform: rotate(90deg);
+  }
+}
+
+.still * {
+  transition: none!important;
+}
+
+/* A single 2.36s opening shot. Individual transforms leave pointer parallax intact. */
+
+.framing .home :is(header, .hero) *, 
+.framing .hero:before, .framing .hero:after, .framing .scene:after, 
+.framing .figure:before {
+  animation-play-state: paused!important;
+}
+
+.opening .home {
+  --settle: cubic-bezier(.18,.78,.18,1);
+  --cut: cubic-bezier(.68,.02,.18,1);
+}
+
+.opening .signature {
+  animation: sign 1.18s var(--cut) backwards;
+}
+
+@keyframes sign {
+  0%, 41% {
+    transform: translate(calc(50vw - var(--rail) - 50%),calc((var(--shot) - var(--head)) / 2)) scale(1.72);
+  }
+  0% {
+    opacity: .45;
+    clip-path: inset(-20% 92% -20% -20%);
+  }
+  33%, 90% {
+    opacity: 1;
+    clip-path: inset(-20%);
+  }
+  100% {
+    transform: translate(0,0) scale(1);
+  }
+}
+
+@keyframes dotIn {
+  from {
+    transform: scale(0);
+  }
+  65% {
+    transform: scale(1.1);
+  }
+}
+
+/* The dark frame opens onto the real landscape. Its surfaces never intercept a click. */
+
+.opening .hero:before, .opening .hero:after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  z-index: 2;
+  background: #090e12;
+  left: 0;
+  right: 0;
+  height: 50%;
+  animation: frame 1.16s .14s var(--cut) both;
+}
+
+.opening .hero:before {
+  top: 0;
+  --dir: -1;
+}
+
+.opening .hero:after {
+  bottom: 0;
+  --dir: 1;
+}
+
+@keyframes frame {
+  0% {
+    transform: translateY(calc(var(--dir) * 17%));
+  }
+  24% {
+    transform: translateY(calc(var(--dir) * 24%));
+  }
+  100% {
+    transform: translateY(calc(var(--dir) * 101%));
+  }
+}
+
+.opening .scene:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: radial-gradient(ellipse at 50% 50%,#08101980 4%,#060f18eb 76%);
+  animation: expose .85s .34s ease both;
+}
+
+@keyframes expose {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.opening .sky {
+  animation: wideShot 2.36s cubic-bezier(.18,.54,.2,1) backwards;
+}
+
+.opening .ridge {
+  animation: middleShot 2.22s var(--settle) backwards;
+}
+
+.opening .near {
+  animation: closeShot 2.06s var(--settle) backwards;
+}
+
+.opening .flock {
+  animation: birdsIn 1.64s ease-out backwards;
+}
+
+@keyframes wideShot {
+  from {
+    scale: 1.125;
+  }
+}
+
+@keyframes middleShot {
+  from {
+    scale: 1.25;
+    translate: 0 2%;
+  }
+}
+
+@keyframes closeShot {
+  from {
+    scale: 1.42;
+    translate: 0 5%;
+  }
+}
+
+@keyframes birdsIn {
+  from {
+    translate: -9% 2%;
+    opacity: 0;
+  }
+}
+
+.opening .figure:before {
+  content: '';
+  position: absolute;
+  inset: -24% -40% 12% -5%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 69% 43%,#ffcc87ad, #fab46a49 12%, transparent 37%);
+  animation: daybreak 1.52s .34s both;
+}
+
+@keyframes daybreak {
+  0%, 100% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+}
+
+/* Letters rise from behind the hills, then the portrait settles into place. */
+
+.opening .headline span {
+  animation: rise .96s var(--settle) backwards;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-width: .5px;
+  }
+  28% {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-width: .55px;
+  }
+  80%, to {
+    transform: translateY(0);
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke-width: 2px;
+  }
+}
+
+.opening .person {
+  animation: portrait 1.26s .975s var(--settle) backwards;
+  transform-origin: 50% 62%;
+}
+
+@keyframes portrait {
+  from {
+    opacity: 0;
+    transform: translateY(13%) scale(1.19);
+  }
+  44% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.opening .home header nav a, .opening .home header .tools, .opening .home #menu {
+  animation: navIn .68s var(--settle) 1s backwards;
+}
+
+.opening .home header nav a:nth-child(2) {
+  animation-delay: 1.05s;
+}
+
+.opening .home header nav a:nth-child(3) {
+  animation-delay: 1.1s;
+}
+
+.opening .home header nav a:nth-child(4) {
+  animation-delay: 1.15s;
+}
+
+.opening .home header .tools {
+  animation-delay: 1.2s;
+}
+
+@keyframes navIn {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+.opening .line {
+  animation: credit .76s var(--settle) 1.09s backwards;
+}
+
+.opening em.line {
+  animation-delay: 1.19s;
+}
+
+@keyframes credit {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 .75em;
+  }
+  to {
+    clip-path: inset(-20%);
+    translate: 0 0;
+  }
+}
+
+.opening .city {
+  animation: easeIn .67s var(--settle) 1.33s backwards;
+}
+
+.opening .thumb {
+  animation: picture .76s 1.08s var(--settle) backwards;
+}
+
+@keyframes picture {
+  from {
+    opacity: 0;
+    clip-path: inset(48% 25% round 6px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 round 6px);
+  }
+}
+
+.opening .playdisc {
+  animation: dotIn .52s 1.34s backwards;
+}
+
+.opening .watchtext {
+  animation: easeIn .58s 1.32s backwards;
+}
+
+.opening .scroll {
+  animation: easeIn .68s 1.5s backwards;
+}

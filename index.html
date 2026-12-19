@@ -1,75 +1,247 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-entrance>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manohar Sharma — Web Developer &amp; Startup Enthusiast</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Web development and digital marketing portfolio.">
+  <!-- Edit the text in content.js and the colors in theme.css. -->
+  <script src="content.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/animation.css">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="icon" href="assets/icon.svg">
+  <script src="scripts/settings.js"></script>
 </head>
-<body data-theme="dark">
 
-<canvas id="bg-canvas"></canvas>
+<body class="home" id="top">
+  <header class="wrap">
+    <a href="#/index" class="brand"><span class="signature" data-name></span></a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="#/index">Home</a>
+      <a href="#/projects">Work</a>
+      <a href="#/about">About</a>
+      <a href="#/resume">Resume</a>
+    </nav>
+    <div class="tools"><a class="talk external" href="#/contact">Let’s talk</a></div>
+  </header>
 
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html" aria-label="Manohar Sharma — home">
-      <span class="brand-mark">MS</span>
-      Manohar Sharma <span class="brand-file">/portfolio.js</span>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="nav-link active" aria-current="page">home</a></li>
-      <li><a href="about.html" class="nav-link">about</a></li>
-      <li><a href="skills.html" class="nav-link">skills</a></li>
-      <li><a href="goals.html" class="nav-link">goals</a></li>
-      <li><a href="projects.html" class="nav-link">projects</a></li>
-      <li><a href="resume.html" class="nav-link">resume</a></li>
-      <li><a href="contact.html" class="nav-link">contact</a></li>
-    </ul>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <!-- HOME -->
+  <main class="index" data-page="index">
+    <section class="hero" aria-label="Introduction">
+      <div class="scene" aria-hidden="true">
+        <img class="range sky" data-file="assets/back.webp" alt="" fetchpriority="high">
+        <div class="skyShade"></div>
+        <div class="title"><div class="headline"></div></div>
+        <img class="range ridge" data-file="assets/middle.webp" alt="">
+        <img class="range mist" data-file="assets/fog.webp" alt="">
+        <img class="range near" data-file="assets/front.webp" alt="">
+        <canvas class="flock"></canvas>
+        <div class="figure">
+          <svg class="person" viewBox="0 103 480 364">
+            <image id="portrait" width="480" height="640" clip-path="url(#cut)"/>
+          </svg>
+        </div>
+        <div class="shade"></div>
+      </div>
 
-<main class="page home-page">
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="hero-eyebrow">// based in Madurai, India</div>
-      <h1>Manohar <span class="accent">Sharma</span></h1>
-      <div class="hero-role"><span id="typedText"></span><span id="typed-cursor"></span></div>
-      <p class="hero-bio">
-        B.Com (Computer Applications) student blending business fundamentals with hands-on code —
-        currently building <strong style="color:var(--ink)">SpareFixer</strong>, an auto spare-parts
-        finder, while training in Python full-stack development.
-      </p>
-      <div class="hero-cta">
-        <a href="projects.html" class="btn btn-primary">View SpareFixer</a>
-        <a href="resume.html" class="btn btn-ghost">Resume &amp; certifications</a>
+      <div class="lower">
+        <div class="identity">
+          <h1>
+            <span class="sr" data-name></span>
+            <span class="line" id="role"></span><br>
+            <em class="line" id="second-role"></em>
+          </h1>
+          <div class="city"><span></span><b id="city"></b><i></i><time id="local"></time></div>
+        </div>
+        <button class="watch" aria-label="Play project showreel">
+          <span class="thumb">
+            <img alt="">
+            <span class="playdisc"><svg viewBox="0 0 24 24" width="16" aria-hidden="true" fill="currentColor"><path d="M6 4.2c0-1 .9-1.5 1.8-1L21 11c.8.4.8 1.6 0 2L7.8 20.8c-.9.5-1.8 0-1.8-1Z"/></svg></span>
+          </span>
+          <span class="watchtext"><strong>Play showreel</strong><small>00:24</small></span>
+        </button>
+      </div>
+      <a class="scroll" href="#work" aria-label="Scroll to selected work"><span><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2V22M5 15L12 22L19 15"/></svg></span></a>
+    </section>
+
+    <section class="wrap" id="work">
+      <div class="sectionTitle">
+        <h2>Selected <em>work</em></h2>
+        <a class="external" href="#/projects">View all projects</a>
+      </div>
+      <div class="gallery"></div>
+    </section>
+
+    <section class="intro-card wrap">
+      <div class="smallcap">About <span id="first-name"></span></div>
+      <div>
+        <h2>From campus to <em>client work.</em></h2>
+        <p id="summary"></p>
+        <div class="actions">
+          <a class="primary external" href="#/about">About me</a>
+          <a class="external" href="#/resume">Resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WORK -->
+  <main class="wrap projects" data-page="projects" hidden>
+    <h1>Web projects<span>.</span></h1>
+    <div class="gallery"></div>
+    <h2>Other projects</h2>
+    <div class="rows" id="other-projects"></div>
+  </main>
+
+  <!-- ABOUT, SKILLS AND GOALS -->
+  <main class="wrap about" data-page="about" hidden>
+    <h1>About me<span>.</span></h1>
+    <div class="bio">
+      <img id="about-photo" alt="">
+      <div>
+        <h2 id="bio-heading"></h2>
+        <div id="paragraphs"></div>
+        <a class="social external" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="terminal">
-      <div class="term-bar">
-        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
-        <span class="term-title">sparefixer_intro.py</span>
-      </div>
-      <div class="term-body"><span id="term-typed"></span><span id="term-cursor"></span></div>
+    <div class="sub"></div>
+    <div class="rows" id="experience"></div>
+  </main>
+
+  <main class="wrap skills" data-page="skills" hidden>
+    <h1>Skills &amp; tools<span>.</span></h1>
+    <div class="sub"></div>
+    <div class="rows" id="skills"></div>
+  </main>
+
+  <main class="wrap goals" data-page="goals" hidden>
+    <h1>My goals<span>.</span></h1>
+    <div class="sub"></div>
+    <div class="rows" id="goals"></div>
+  </main>
+
+  <!-- RESUME -->
+  <main class="wrap resume" data-page="resume" hidden>
+    <h1>Resume<span>.</span></h1>
+    <p class="job"></p>
+    <div class="actions">
+      <a class="primary" data-resume download>Download PDF ↓</a>
+      <a class="external" data-resume target="_blank" rel="noopener">View PDF</a>
     </div>
-  </div>
-</section>
-</main>
+    <h2>Education &amp; training</h2>
+    <div class="rows" id="education"></div>
+    <h2>Certifications</h2>
+    <div class="rows certs" id="certifications"></div>
+    <a class="more external" href="#/about">My experience</a>
+  </main>
 
-<footer>
-  <div class="wrap footer-inner">
-    <p>Manohar Sharma — Madurai, India</p>
-    <p>Built with HTML, CSS &amp; JS</p>
-  </div>
-</footer>
+  <!-- CONTACT -->
+  <main class="wrap contact" data-page="contact" hidden>
+    <h1>Let’s talk<span>.</span></h1>
+    <p id="contact-intro"></p>
+    <a class="mail external" data-email></a>
+    <div class="actions">
+      <a class="social external" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="copy">Copy email</button>
+      <span aria-live="polite" id="status"></span>
+    </div>
+  </main>
 
-<div id="toTop" title="Back to top">↑</div>
+  <footer>
+    <div class="wrap">
+      <p class="invite"><a class="external" data-email>Get in <em>touch</em></a></p>
+      <div class="footlinks">
+        <a href="#/about">About</a>
+        <a href="#/skills">Skills</a>
+        <a href="#/goals">Goals</a>
+        <a href="#/resume">Résumé</a>
+        <a class="social external" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div class="fine">
+        <span>© <span data-name></span> <span id="year"></span></span>
+        <button class="motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5h5v14H5zm9 0h5v14h-5z"/>
+            <path d="M6 3v18l15-9z"/>
+          </svg>
+          <span>Motion</span>
+        </button>
+      </div>
+    </div>
+  </footer>
 
-<script src="script.js"></script>
+  <!-- The project layout is shared between Home and Work. -->
+  <template id="project-card">
+    <article>
+      <a class="project" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" width="1360" height="850" alt=""></div>
+        <h3 class="external"></h3>
+        <span></span>
+      </a>
+      <button class="details">Project details <span aria-hidden="true">+</span></button>
+    </article>
+  </template>
+
+  <dialog class="detail" aria-labelledby="detail-title">
+    <div class="cinemabar">
+      <span class="detail-count"></span>
+      <button class="close" aria-label="Close project">×</button>
+    </div>
+    <div class="case">
+      <img alt="">
+      <div>
+        <span class="category"></span>
+        <h2 id="detail-title"></h2>
+        <p></p>
+        <a class="primary external" target="_blank" rel="noopener noreferrer">Visit website</a>
+        <button class="next">Next project →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- The 24-second showreel is generated from your project list. -->
+  <dialog class="theater" aria-label="Project showreel">
+    <div class="stage">
+      <div class="cinemabar">
+        <span><span data-name></span> <b>/</b> Selected work</span>
+        <button class="close" aria-label="Close showreel">×</button>
+      </div>
+      <canvas id="reel" width="1600" height="900" role="img" aria-label="Project previews with music. Visit Work for the text and links."></canvas>
+      <audio preload="none" data-file="assets/score.mp3"></audio>
+      <div class="controls">
+        <button class="start" aria-label="Pause"><span>Ⅱ</span><span><svg viewBox="0 0 24 24" width="16" aria-hidden="true" fill="currentColor"><path d="M6 4.2c0-1 .9-1.5 1.8-1L21 11c.8.4.8 1.6 0 2L7.8 20.8c-.9.5-1.8 0-1.8-1Z"/></svg></span></button>
+        <input aria-label="Seek through showreel" id="seek" type="range" min="0" max="24" step=".05" value="0">
+        <span class="counter">00:00 / 00:24</span>
+        <button class="mute" aria-label="Mute soundtrack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 9H7L12 4V20L7 15H3Z M16 9Q19 12 16 15 M19 6Q25 12 19 18"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 9H7L12 4V20L7 15H3Z M16 9 22 15M22 9 16 15"/>
+          </svg>
+        </button>
+        <button class="fullscreen" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/>
+          </svg>
+        </button>
+      </div>
+      <p class="playerHelp" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- Outline for the original portrait. Disable it in content.js for a different photo. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs><clipPath id="cut"><path clip-rule="evenodd" d="M168 184L170 176Q165 156 175 141L174 140L184 133Q195 124 210 121L215 119L214 121Q223 114 230 116L232 117L236 117L242 122Q256 124 261 145Q269 162 257 196L262 219Q289 212 297 235Q341 234 352 260L380 324L387 348Q402 367 385 389Q384 409 371 421L352 464L362 504L383 640H179L180 589Q159 518 174 483L169 463L159 455L137 419Q128 413 123 380L127 372Q116 362 132 345Q129 324 143 287Q149 260 191 250L187 240L191 230L182 216L184 206L177 204L181 191L175 184Z M178 348L180 381L177 428L169 411L170 389L172 379L171 372L176 360L174 355Z M334 345L340 350L341 359L346 371L343 379L347 390L344 411Z"/></clipPath></defs>
+  </svg>
+
+  <script src="scripts/site.js"></script>
+  <script src="scripts/landscape.js"></script>
+  <script src="scripts/reel.js"></script>
+  <script src="scripts/player.js"></script>
 </body>
 </html>

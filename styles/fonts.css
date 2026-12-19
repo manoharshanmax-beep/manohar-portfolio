@@ -1,0 +1,32 @@
+@font-face {
+  font-family: DM;
+  src: url(../fonts/DMSans_400Regular.ttf);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: DM;
+  src: url(../fonts/DMSans_700Bold.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Book;
+  src: url(../fonts/Fraunces_400Regular_Italic.ttf);
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Mono;
+  src: url(../fonts/DMMono_400Regular.ttf);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Narrow;
+  src: url(../fonts/BarlowCondensed_700Bold.ttf);
+  font-weight: 700;
+  font-display: swap;
+}

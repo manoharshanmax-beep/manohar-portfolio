@@ -1,0 +1,14 @@
+/* Edit these values to change the look of your site. */
+:root {
+  --background: #0d1115;
+  --text: #faf7ed;
+  --accent: #ff845f;
+  --secondary: #bcc2c5;
+  --border: #ffffff24;
+
+  /* Names of fonts included in the fonts folder */
+  --body-font: DM, Arial, sans-serif;
+  --signature-font: Book, Georgia, serif;
+  --headline-font: Narrow, Impact, sans-serif;
+  --signature-size: clamp(21px, 2vw, 32px);
+}

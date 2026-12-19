@@ -1,0 +1,57 @@
+MANOHAR B  /  PORTFOLIO
+
+1. Extract the ZIP. Double-click index.html to open the site.
+2. Open content.js in VS Code or a text editor. Change the words inside
+   the double quotes. Keep the commas and brackets in place.
+3. Save with Ctrl+S and refresh the browser with Ctrl+R.
+
+No installation, terminal or build step is needed.
+
+WHAT TO EDIT
+
+content.js
+  profile         Header name, large headline, job title, email and links
+  bio             Home summary, About page and contact message
+  projects        Project cards, detail windows and the built-in showreel
+  experience      Jobs and client work
+  education       College and training
+  certifications  Certificates
+  skills          Skills and tools
+  goals           Plans
+  otherProjects   Other work and prototypes
+
+theme.css         Colors, fonts and signature size
+index.html        Page structure, section headings and button labels
+styles/           Page layout, fonts and animation timing
+scripts/          Navigation, scene movement and showreel controls
+
+COMMON CHANGES
+
+Change the name in the top left
+  Edit name near the top of content.js. The large background name has
+  its own setting called headline.
+
+Add a project
+  Put a screenshot in work/. Use a landscape image, ideally 1360 by 850.
+  Copy one whole entry in projects, including its braces and trailing
+  comma. Change the text, link and image path. For example, a file named
+  my-site.jpg in work/ has the path "work/my-site.jpg".
+  The in-page showreel divides its 20 seconds of project footage equally
+  among the projects. The separate MP4 is an independent export.
+
+Change the portrait
+  Place a transparent portrait in assets/ and set photo to its path.
+  Set useOriginalCutout to false so the old silhouette is removed.
+
+Update the PDF
+  Replace Manohar_B_Resume.pdf or change resume to another PDF filename.
+  Editing the page text does not change the contents of the PDF.
+
+Turn off the opening or hide the video
+  Change showIntro or showReel to false. To replay the entrance, turn
+  motion on in the footer and refresh the home page.
+
+Publish
+  Keep index.html, the other files and their folders together. Paths
+  and capitalization must match. The ZIP is the editable project.
+  The single-file HTML preview is a separate copy.
